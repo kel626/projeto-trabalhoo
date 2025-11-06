@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Inspeção de Máquinas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    </body>
+</html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Inspeção de Máquinas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="metadataModal" class="modal">
+        <div class="modal-content">
+            <h3>Iniciar Nova Inspeção</h3>
+            <div class="form-group">
+                <label for="inputType">Tipo de Inspeção:</label>
+                <select id="inputType">
+                    <option value="">-- Selecione o Tipo --</option>
+                    <option value="INSPECAO_1">Inspeção 1</option>
+                    <option value="PERFORMANCE">Performance</option>
+                    <option value="PDI">PDI</option>
+                    <option value="FINAL">Final</option>
+                    <option value="PDI_LEAN">PDI Lean</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="inputSerial">Serial da Máquina:</label>
+                <input type="text" id="inputSerial" placeholder="Ex: H9A0001">
+            </div>
+            <div class="form-group">
+                <label for="inputInspector">Nome do Inspetor:</label>
+                <input type="text" id="inputInspector" placeholder="Seu Nome">
+            </div>
+            <div class="form-group">
+                <label for="inputDate">Data de Início:</label>
+                <input type="text" id="inputDate" disabled>
+            </div>
+
+            <div id="leanDateFields" style="display: none; border: 1px solid #ddd; padding: 10px; margin-top: 15px;">
+                <h4>Dados PDI Lean</h4>
+                <div class="form-group">
+                    <label for="inputStockDate">Data de Estoque:</label>
+                    <input type="date" id="inputStockDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputInspectionDate">Data de Inspeção (Real):</label>
+                    <input type="date" id="inputInspectionDate" required>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btnCancelMetadata" class="btn-secondary">Cancelar</button>
+                <button id="btnConfirmMetadata" class="btn-success">Confirmar e Iniciar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="inspectionModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalHeader">Inspecionar: P1 - BUCKET</h3>
+            
+            <div class="status-selection">
+                <button id="statusOkBtn" class="btn-success">✅ OK</button>
+                <button id="statusDefectBtn" class="btn-danger">❌ DEFEITO</button>
+            </div>
+
+            <div id="defectFields" style="display: none; margin-top: 20px;">
+                <div class="form-group">
+                    <label for="inputDefect">Quantos defeitos você identificou?</label>
+                    <textarea id="inputDefect" rows="3" placeholder="Ex: M01 - MONTAGEM PROVISÓRIA"></textarea>
+
+                    <label for="inputDefect">Código e Descrição do Defeito:</label>
+                    <textarea id="inputDefect" rows="3" placeholder="Ex: M01 - MONTAGEM PROVISÓRIA"></textarea>
+                    <small>Dica: Digite o código (Ex: M01) e pause para auto-preenchimento.</small>
+                </div>
+                
+                <div class="form-group photo-upload">
+                    <label>Foto do Defeito (Opcional):</label>
+                    <input type="file" id="defectPhotoInput" accept="image/*" capture="camera" style="display: none;">
+                    <button type="button" onclick="document.getElementById('defectPhotoInput').click()" class="btn-secondary">📸 Tirar/Carregar Foto</button>
+                    <p id="photoStatusText" class="small-text">Status: Nenhuma foto anexada.</p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="cancelBtn" class="btn-secondary">Cancelar</button>
+                <button id="saveItemBtn" class="btn-primary" disabled>Salvar Item</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="finalizeModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmação de Finalização</h3>
+            <p>Você inspecionou todas as partes e carregou a foto geral (se obrigatório). Confirme para finalizar a inspeção.</p>
+            <textarea id="reportSummary" rows="10" readonly style="width: 100%; margin-top: 10px;"></textarea>
+            <div class="modal-footer">
+                <button id="btnCancelFinalize" class="btn-secondary">Cancelar</button>
+                <button id="btnConfirmFinalize" class="btn-success">Finalizar e Ver Relatório</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardScreen" class="screen active">
+        <h2>🛠️ Seleção de Máquinas</h2>
+        <div id="machineList">
+            </div>
+    </div>
+
+    <div id="inspectionScreen" class="screen">
+        <h2 id="inspectionHeader">🔍 Inspeção: Máquina - Serial H9A0001</h2>
+        
+        <div class="progress-bar-container">
+            <div id="progressFill" class="progress-fill"></div>
+            <span id="progress" class="progress-text">Progresso: 0/16 (0%)</span>
+        </div>
+
+        <div class="photo-area">
+            <p id="noPhotoText">Carregue a foto geral da máquina para finalizar a inspeção.</p>
+            <img id="bgImage" src="" alt="Foto Geral da Máquina" style="display: none;">
+            <input type="file" id="photoInput" accept="image/*" capture="camera" style="display: none;">
+            <button id="btnTakePhoto" class="btn-secondary">📤 Carregar Foto da Máquina (Geral)</button>
+        </div>
+        
+        <h3>Lista de Partes</h3>
+        <div id="partsChecklist">
+            </div>
+
+        <div class="action-buttons">
+            <button id="btnClearInspection" class="btn-secondary">Limpar Inspeção</button>
+            <button id="btnBackDashboard" class="btn-secondary">Voltar ao Painel</button>
+            <button id="finalizeBtn" class="btn-success" disabled>FINALIZAR INSPEÇÃO</button>
+        </div>
+    </div>
+    
+    <div id="reportScreen" class="screen">
+        <h2>📄 Relatório Final de Inspeção</h2>
+        
+        <div id="reportContent">
+            </div>
+        
+        <div class="action-buttons">
+            <button id="btnExportXLSX" class="btn-primary">Exportar para XLSX (Excel)</button>
+            <button id="btnNewInspection" class="btn-success">Nova Inspeção</button>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script> 
+    
+    <script src="app.js"></script>
+</body>
+</html>
